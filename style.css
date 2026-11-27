@@ -53,3 +53,7 @@
 /* Give every detail page the same hero-section footprint. */
 .inner-hero{min-height:300px;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:700px){.inner-hero{min-height:300px;padding:34px 25px}}
+
+/* Detail pages use the same section rhythm as the home page. */
+.inner-main{padding-top:116px;padding-bottom:110px}
+@media(max-width:700px){.inner-main{padding-top:75px;padding-bottom:85px}}
