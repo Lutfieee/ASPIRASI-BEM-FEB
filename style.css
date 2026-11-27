@@ -46,7 +46,7 @@
   .page-detail-nav{flex:1;justify-content:flex-end;overflow:visible;margin-left:auto}
   .page-detail-nav>a:first-child,.page-detail-nav .nav-cta{display:none}
   .page-detail-nav .section-menu-trigger{order:0;width:42px;height:42px;padding:0;border:0;background:transparent;font-size:0;display:grid;place-items:center}
-  .page-detail-nav .section-menu-trigger:before{content:"☰";font-size:29px;line-height:1;color:var(--navy)}
+  .page-detail-nav .section-menu-trigger:before{content:"";width:22px;height:16px;background:linear-gradient(var(--navy),var(--navy)) 0 0/100% 2px no-repeat,linear-gradient(var(--navy),var(--navy)) 0 7px/100% 2px no-repeat,linear-gradient(var(--navy),var(--navy)) 0 14px/100% 2px no-repeat}
   .page-detail-nav .section-menu-trigger:after{display:none}
 }
 
