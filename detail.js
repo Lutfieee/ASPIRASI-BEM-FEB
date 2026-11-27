@@ -1,3 +1,9 @@
+const siteFavicon = document.querySelector('link[rel~="icon"]') || document.createElement('link');
+siteFavicon.rel = 'icon';
+siteFavicon.type = 'image/png';
+siteFavicon.href = 'public/assets/bem-feb-logo.png';
+document.head.appendChild(siteFavicon);
+
 const menuTrigger = document.querySelector('.section-menu-trigger');
 const sectionMenu = document.querySelector('.section-menu');
 
