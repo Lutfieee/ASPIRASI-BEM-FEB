@@ -19,9 +19,7 @@ function showToast(title, message) {
   document.querySelector('#toast-title').textContent = title;
   document.querySelector('#toast-message').textContent = message;
   toast.classList.add('show');
-  if (window.matchMedia('(max-width: 700px)').matches) {
-    toast.style.top = `${window.scrollY + window.innerHeight - toast.offsetHeight - 18}px`;
-  }
+  toast.style.top = `${window.scrollY + window.innerHeight - toast.offsetHeight - 18}px`;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
 }
