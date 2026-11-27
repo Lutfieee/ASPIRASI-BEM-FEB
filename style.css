@@ -39,3 +39,13 @@
   .orbit-card h3,.oprec-card h3{font-size:18px}
   .orbit-card p,.oprec-card p{font-size:11px}
 }
+
+/* Keep detail-page mobile headers consistent with the home mobile header. */
+@media(max-width:700px){
+  .topline{display:none}
+  .page-detail-nav{flex:1;justify-content:flex-end;overflow:visible;margin-left:auto}
+  .page-detail-nav>a:first-child,.page-detail-nav .nav-cta{display:none}
+  .page-detail-nav .section-menu-trigger{order:0;width:42px;height:42px;padding:0;border:0;background:transparent;font-size:0;display:grid;place-items:center}
+  .page-detail-nav .section-menu-trigger:before{content:"☰";font-size:29px;line-height:1;color:var(--navy)}
+  .page-detail-nav .section-menu-trigger:after{display:none}
+}
