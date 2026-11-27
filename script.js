@@ -1,6 +1,7 @@
 const aspirationModal = document.querySelector('#aspiration-modal');
 const authModal = document.querySelector('#auth-modal');
 const achievementModal = document.querySelector('#achievement-modal');
+const achievementDetailModal = document.querySelector('#achievement-detail-modal');
 const toast = document.querySelector('#toast');
 const modalCategory = document.querySelector('#modal-category');
 const authGuest = document.querySelector('#auth-guest');
@@ -49,7 +50,7 @@ function openAspiration(category) {
 }
 
 function closeAllModals() {
-  [aspirationModal, authModal, achievementModal].forEach((modal) => closeBackdrop(modal));
+  [aspirationModal, authModal, achievementModal, achievementDetailModal].forEach((modal) => closeBackdrop(modal));
   document.querySelector('#auth-user').classList.remove('open');
 }
 
@@ -169,13 +170,68 @@ mobileMenu.addEventListener('click', () => {
 });
 nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => nav.classList.remove('open')));
 
+const sectionMenuTrigger = document.querySelector('#section-menu-trigger');
+const sectionMenu = document.querySelector('#section-menu');
+sectionMenuTrigger.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const isOpen = sectionMenu.hidden;
+  sectionMenu.hidden = !isOpen;
+  sectionMenuTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+sectionMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+  sectionMenu.hidden = true;
+  sectionMenuTrigger.setAttribute('aria-expanded', 'false');
+}));
+document.addEventListener('click', (event) => {
+  if (!sectionMenu.hidden && !sectionMenu.contains(event.target) && event.target !== sectionMenuTrigger) {
+    sectionMenu.hidden = true;
+    sectionMenuTrigger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+document.querySelectorAll('[data-orbit-filter]').forEach((button) => button.addEventListener('click', () => {
+  const selected = button.dataset.orbitFilter;
+  document.querySelectorAll('[data-orbit-filter]').forEach((item) => item.classList.toggle('active', item === button));
+  document.querySelectorAll('.orbit-card').forEach((card) => {
+    card.hidden = selected !== 'all' && card.dataset.orbitType !== selected;
+  });
+}));
+document.querySelectorAll('.gallery-set').forEach((set) => {
+  const originalTiles = [...set.querySelectorAll('.gallery-tile')];
+  originalTiles.forEach((originalTile) => {
+    const tile = document.createElement('figure');
+    tile.className = 'gallery-tile';
+    tile.innerHTML = '<img src="public/assets/pkkmb-feb-2026-aula.jpeg" alt="PKKMB FEB 2026 di aula" /><figcaption><strong>PKKMB FEB 2026</strong></figcaption>';
+    originalTile.after(tile);
+  });
+});
+document.querySelectorAll('.js-demo-toast').forEach((button) => button.addEventListener('click', () => {
+  const page = button.closest('#orbit') ? 'orbit.html' : button.closest('#pengumuman') ? 'pengumuman.html' : button.closest('#oprec') ? 'oprec.html' : '';
+  if (page) {
+    window.location.href = page;
+    return;
+  }
+  showToast('Segera hadir', button.dataset.toast || 'Informasi ini sedang disiapkan.');
+}));
+
 const achievementGrid = document.querySelector('#achievement-grid');
+function makeAchievementInteractive(card) {
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', 'Lihat detail prestasi');
+}
 function renderAchievement(item) {
   const initials = item.name.split(' ').map((word) => word[0]).slice(0, 2).join('').toUpperCase();
   const image = item.image ? `<img src="${item.image}" alt="Foto ${item.name}" />` : `<span>${initials}</span>`;
   const card = document.createElement('article');
   card.className = 'achievement-card';
   card.innerHTML = `<div class="achievement-photo uploaded-photo">${image}</div><div class="achievement-content"><span class="achievement-tag">MAHASISWA BERPRESTASI</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.title)}</p><small>${escapeHtml(item.study)} · Angkatan ${escapeHtml(item.year)}</small></div>`;
+  makeAchievementInteractive(card);
+  const sets = [...document.querySelectorAll('#achievement-grid .achievement-set')];
+  if (sets.length) {
+    sets.forEach((set, index) => set.prepend(index === 0 ? card : card.cloneNode(true)));
+    return;
+  }
   achievementGrid.prepend(card);
 }
 function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char])); }
@@ -204,6 +260,39 @@ document.querySelector('#achievement-form').addEventListener('submit', (event) =
   showToast('Prestasi ditambahkan', 'Kabar baik sudah masuk ke feed FEB.');
 });
 parseStorage(achievementsStorageKey, []).slice().reverse().forEach(renderAchievement);
+
+const achievementDetailImage = document.querySelector('#achievement-detail-image');
+const achievementDetailName = document.querySelector('#achievement-detail-name');
+const achievementDetailTitle = document.querySelector('#achievement-detail-title');
+const achievementDetailStudy = document.querySelector('#achievement-detail-study');
+function openAchievementDetail(card) {
+  const image = card.querySelector('.achievement-photo img');
+  const name = card.querySelector('.achievement-content h3');
+  const title = card.querySelector('.achievement-content p');
+  const study = card.querySelector('.achievement-content small');
+  achievementDetailImage.hidden = !image;
+  if (image) {
+    achievementDetailImage.src = image.src;
+    achievementDetailImage.alt = `Foto ${name ? name.textContent : 'mahasiswa berprestasi'}`;
+  }
+  if (name) achievementDetailName.textContent = name.textContent;
+  if (title) achievementDetailTitle.textContent = title.textContent;
+  if (study) achievementDetailStudy.textContent = study.textContent;
+  openBackdrop(achievementDetailModal);
+}
+document.querySelectorAll('.achievement-card').forEach(makeAchievementInteractive);
+achievementGrid.addEventListener('click', (event) => {
+  const card = event.target.closest('.achievement-card');
+  if (card) openAchievementDetail(card);
+});
+achievementGrid.addEventListener('keydown', (event) => {
+  if ((event.key === 'Enter' || event.key === ' ') && event.target.classList.contains('achievement-card')) {
+    event.preventDefault();
+    openAchievementDetail(event.target);
+  }
+});
+document.querySelector('.achievement-detail-close').addEventListener('click', () => closeBackdrop(achievementDetailModal));
+achievementDetailModal.addEventListener('click', (event) => { if (event.target === achievementDetailModal) closeBackdrop(achievementDetailModal); });
 
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeAllModals(); });
 const sections = [...document.querySelectorAll('main section[id]')];
