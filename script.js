@@ -179,6 +179,13 @@ nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =>
 
 const sectionMenuTrigger = document.querySelector('#section-menu-trigger');
 const sectionMenu = document.querySelector('#section-menu');
+sectionMenu.querySelectorAll('a').forEach((sourceLink) => {
+  const mobileLink = document.createElement('a');
+  mobileLink.className = 'mobile-section-link';
+  mobileLink.href = sourceLink.href;
+  mobileLink.textContent = sourceLink.querySelector('strong')?.textContent.trim() || sourceLink.textContent.trim();
+  nav.insertBefore(mobileLink, nav.querySelector('.auth-guest'));
+});
 sectionMenuTrigger.addEventListener('click', (event) => {
   event.stopPropagation();
   const isOpen = sectionMenu.hidden;

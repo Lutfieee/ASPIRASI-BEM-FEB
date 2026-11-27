@@ -9,6 +9,16 @@ const sectionMenu = document.querySelector('.section-menu');
 const detailNav = document.querySelector('.page-detail-nav');
 const navPill = document.querySelector('.nav-pill');
 
+if (detailNav && sectionMenu) {
+  sectionMenu.querySelectorAll('a').forEach((sourceLink) => {
+    const mobileLink = document.createElement('a');
+    mobileLink.className = 'mobile-section-link';
+    mobileLink.href = sourceLink.href;
+    mobileLink.textContent = sourceLink.querySelector('strong')?.textContent.trim() || sourceLink.textContent.trim();
+    detailNav.insertBefore(mobileLink, detailNav.querySelector('.auth-guest'));
+  });
+}
+
 let mobileDetailToggle;
 if (detailNav && navPill) {
   mobileDetailToggle = document.createElement('button');

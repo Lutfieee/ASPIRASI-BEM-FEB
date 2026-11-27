@@ -74,3 +74,18 @@
   .section-menu{max-height:calc(100dvh - 84px);overflow-y:auto}
   .section-menu-grid a{padding:10px 12px}
 }
+
+/* Unified mobile navigation: titles only, then authentication actions. */
+@media(min-width:701px){.mobile-section-link{display:none!important}}
+@media(max-width:700px){
+  .main-nav>a,.page-detail-nav>a{display:block!important;text-align:center;font-size:13px;padding:2px 0;color:var(--ink)}
+  .main-nav>a:nth-child(3),.main-nav>a:nth-child(4),.page-detail-nav>a:nth-child(3),.page-detail-nav>a:nth-child(4){display:block!important}
+  .main-nav .section-menu-trigger,.page-detail-nav .section-menu-trigger{display:none!important}
+  .main-nav .nav-cta,.page-detail-nav .nav-cta{display:none!important}
+  .main-nav .auth-guest,.page-detail-nav .auth-guest{display:flex;justify-content:center;gap:8px;margin-top:6px;padding-top:13px;border-top:1px solid var(--line)}
+  .main-nav .auth-link,.page-detail-nav .auth-link,.main-nav .auth-register,.page-detail-nav .auth-register{flex:1;text-align:center;border-radius:20px;padding:9px 12px;font-size:11px}
+  .main-nav .auth-link,.page-detail-nav .auth-link{background:var(--gold);color:#fff}
+  .main-nav .auth-register,.page-detail-nav .auth-register{border-color:var(--gold);color:var(--gold);background:#fff}
+  .mobile-section-link{display:block!important}
+  .section-menu{display:none!important}
+}
