@@ -6,31 +6,41 @@ document.head.appendChild(siteFavicon);
 
 const menuTrigger = document.querySelector('.section-menu-trigger');
 const sectionMenu = document.querySelector('.section-menu');
+const detailNav = document.querySelector('.page-detail-nav');
+const navPill = document.querySelector('.nav-pill');
 
-if (menuTrigger && sectionMenu) {
-  const sectionMenuGrid = sectionMenu.querySelector('.section-menu-grid');
-  const primarySections = [
-    ['Beranda', 'index.html#beranda', 'Ringkasan gerakan SIGAP FEB.'],
-    ['Tentang Kami', 'tentang.html', 'Visi, misi, dan sejarah FEB.'],
-    ['Aspirasi', 'index.html#aspirasi', 'Sampaikan suara dan keresahan.'],
-    ['Program kerja', 'index.html#program', 'Fokus program kerja SIGAP FEB.'],
-    ['Prestasi', 'index.html#prestasi', 'Kabar mahasiswa berprestasi.']
-  ];
+let mobileDetailToggle;
+if (detailNav && navPill) {
+  mobileDetailToggle = document.createElement('button');
+  mobileDetailToggle.className = 'mobile-menu detail-mobile-menu';
+  mobileDetailToggle.type = 'button';
+  mobileDetailToggle.setAttribute('aria-label', 'Buka menu');
+  mobileDetailToggle.setAttribute('aria-expanded', 'false');
+  navPill.appendChild(mobileDetailToggle);
 
-  primarySections.slice().reverse().forEach(([label, href, description]) => {
-    const link = document.createElement('a');
-    link.className = 'mobile-menu-link';
-    link.href = href;
-    link.innerHTML = `<strong>${label}</strong><small>${description}</small>`;
-    sectionMenuGrid.prepend(link);
+  mobileDetailToggle.addEventListener('click', () => {
+    const isOpen = detailNav.classList.toggle('open');
+    mobileDetailToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen && sectionMenu) sectionMenu.hidden = true;
   });
 
+  detailNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    detailNav.classList.remove('open');
+    mobileDetailToggle.setAttribute('aria-expanded', 'false');
+  }));
+}
+
+if (menuTrigger && sectionMenu) {
   menuTrigger.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopPropagation();
     const isOpen = sectionMenu.hidden;
     sectionMenu.hidden = !isOpen;
     menuTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen && detailNav && mobileDetailToggle) {
+      detailNav.classList.remove('open');
+      mobileDetailToggle.setAttribute('aria-expanded', 'false');
+    }
   });
 
   sectionMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
@@ -39,6 +49,10 @@ if (menuTrigger && sectionMenu) {
   }));
 
   document.addEventListener('click', (event) => {
+    if (detailNav && mobileDetailToggle && !detailNav.contains(event.target) && event.target !== mobileDetailToggle) {
+      detailNav.classList.remove('open');
+      mobileDetailToggle.setAttribute('aria-expanded', 'false');
+    }
     if (!sectionMenu.hidden && !sectionMenu.contains(event.target) && event.target !== menuTrigger) {
       sectionMenu.hidden = true;
       menuTrigger.setAttribute('aria-expanded', 'false');
